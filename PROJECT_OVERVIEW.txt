@@ -1,0 +1,1320 @@
+I'll create a comprehensive project documentation for you!
+
+## 📄 Create This File: `PROJECT_DOCUMENTATION.md`
+
+```markdown
+# 🏥 Clinic Management System - Complete Project Documentation
+
+## 📋 Table of Contents
+1. [Project Overview](#project-overview)
+2. [Tech Stack Details](#tech-stack-details)
+3. [Complete Feature List](#complete-feature-list)
+4. [Project Architecture](#project-architecture)
+5. [Database Schema](#database-schema)
+6. [API Endpoints](#api-endpoints)
+7. [File Structure](#file-structure)
+8. [Frontend Components](#frontend-components)
+9. [Key Functionalities](#key-functionalities)
+10. [Setup Instructions](#setup-instructions)
+
+---
+
+## 📌 Project Overview
+
+**Project Name:** Clinic Management System (CMS)  
+**Type:** Full-Stack Web Application  
+**Purpose:** MCA College Project  
+**Description:** A comprehensive clinic management system with three user roles (Patient, Doctor, Receptionist) for managing appointments, medical records, and doctor availability.
+
+---
+
+## 🛠️ Tech Stack Details
+
+### **Frontend Stack**
+
+| Technology | Version | Purpose | Role in Project |
+|------------|---------|---------|-----------------|
+| **React** | 18.2.0 | UI Library | Component-based user interface, manages UI state and rendering |
+| **React Router DOM** | 6.20.0 | Client-side Routing | Navigation between pages, protected routes, URL management |
+| **TailwindCSS** | 3.3.6 | Styling Framework | Utility-first CSS, responsive design, custom components |
+| **Axios** | 1.6.2 | HTTP Client | API requests to backend, handles authentication headers |
+| **React Toastify** | 9.1.3 | Notifications | User feedback for success/error messages |
+| **Lucide React** | 0.294.0 | Icon Library | Professional icons throughout the UI |
+| **Date-fns** | 2.30.0 | Date Utilities | Date formatting, calculations, and manipulation |
+| **Vite** | 5.0.8 | Build Tool | Fast development server, optimized production builds |
+
+### **Backend Stack**
+
+| Technology | Version | Purpose | Role in Project |
+|------------|---------|---------|-----------------|
+| **Node.js** | 16+ | Runtime Environment | JavaScript execution on server, handles all backend logic |
+| **Express.js** | 4.18.2 | Web Framework | RESTful API creation, middleware management, routing |
+| **MongoDB** | 4.4+ | Database | NoSQL database for storing all application data |
+| **Mongoose** | 8.0.0 | ODM | Schema definition, data validation, database queries |
+| **JWT** | 9.0.2 | Authentication | Stateless user authentication, secure token generation |
+| **Bcrypt.js** | 2.4.3 | Password Hashing | Secure password encryption with salt rounds |
+| **CORS** | 2.8.5 | Cross-Origin | Enables frontend-backend communication |
+| **Express Validator** | 7.0.1 | Input Validation | Server-side data validation and sanitization |
+| **Dotenv** | 16.3.1 | Environment Variables | Secure configuration management |
+
+---
+
+## ✨ Complete Feature List
+
+### 🏠 **Common Features (All Users)**
+
+#### Authentication & Authorization
+- ✅ **User Registration** - Role-based registration with specific fields
+- ✅ **User Login** - JWT-based authentication with password validation
+- ✅ **Auto-login** - Token persistence in localStorage
+- ✅ **Protected Routes** - Role-based access control (RBAC)
+- ✅ **Session Management** - Automatic token validation
+
+#### Navigation & UI
+- ✅ **Sticky Navbar** - Always visible navigation with role-based links
+- ✅ **Role Indicator** - Color-coded badges (Blue=Doctor, Green=Patient, Purple=Admin)
+- ✅ **Active Link Highlighting** - Visual indicator of current page
+- ✅ **Mobile Responsive Menu** - Hamburger menu for small screens
+- ✅ **Profile Access** - Click avatar/name to view profile
+
+#### Profile Management
+- ✅ **View Profile** - Complete user information display
+- ✅ **Edit Profile** - Update personal/professional information
+- ✅ **Role-specific Fields** - Different fields based on user role
+- ✅ **Real-time Updates** - Changes reflect immediately
+
+---
+
+### 🧑‍🦱 **Patient Features**
+
+#### Dashboard
+- ✅ **Statistics Cards** - Total appointments, upcoming, completed
+- ✅ **Recent Appointments** - Last 5 appointments with status
+- ✅ **Quick Overview** - At-a-glance information
+
+#### Today's Appointments
+- ✅ **Today's Schedule** - All appointments scheduled for current day
+- ✅ **Time Status Indicators** - Real-time countdown (Soon, Upcoming, In Progress, Past)
+- ✅ **Auto-refresh** - Updates every 5 minutes automatically
+- ✅ **Detailed Cards** - Doctor info, clinic address, Google Maps button
+- ✅ **Preparation Checklist** - What to bring, arrival time reminders
+- ✅ **Quick Actions** - Cancel appointment, get directions
+- ✅ **Important Reminders** - Health protocols, what to bring
+
+#### Doctor Search & Booking
+- ✅ **Browse Doctors** - View all available doctors
+- ✅ **Search Functionality** - Search by doctor name
+- ✅ **Filter by Specialization** - Cardiology, Pediatrics, etc.
+- ✅ **Doctor Details** - Qualifications, experience, fees, clinic address
+- ✅ **View Available Slots** - Calendar with available time slots
+- ✅ **Slot Selection** - Visual time slot picker
+- ✅ **Booking Confirmation** - Instant booking with reason for visit
+- ✅ **Google Maps Integration** - View clinic location before booking
+
+#### Appointments Management
+- ✅ **View All Appointments** - Complete appointment history
+- ✅ **Advanced Filters** - Status, date range, search by doctor
+- ✅ **Stats Dashboard** - Total, pending, confirmed, completed, cancelled
+- ✅ **Appointment Details Modal** - Full information popup
+- ✅ **Cancel Appointments** - Cancel pending/confirmed appointments
+- ✅ **Doctor Information** - Contact details, specialization, clinic address
+- ✅ **Status Tracking** - Pending → Confirmed → Completed workflow
+
+#### Medical Records
+- ✅ **View All Records** - Complete medical history
+- ✅ **Record Details** - Symptoms, diagnosis, prescriptions
+- ✅ **Prescription Information** - Medicine, dosage, duration, instructions
+- ✅ **Lab Test Results** - Test names and results
+- ✅ **Vital Signs** - Blood pressure, temperature, heart rate, weight, height
+- ✅ **Doctor Notes** - Additional observations
+- ✅ **Follow-up Dates** - Next appointment recommendations
+- ✅ **Read-only Access** - Cannot edit medical records
+
+---
+
+### 👨‍⚕️ **Doctor Features**
+
+#### Dashboard
+- ✅ **Statistics Cards** - Total appointments, pending, today's appointments
+- ✅ **Recent Appointments** - Last 5 appointments with patient info
+- ✅ **Quick Overview** - Daily schedule summary
+
+#### Appointments Management
+- ✅ **View All Appointments** - All patient appointments
+- ✅ **Filter by Date** - Today, this week, upcoming, past
+- ✅ **Filter by Status** - Pending, confirmed, completed, cancelled
+- ✅ **Search Patients** - Search by patient name or reason
+- ✅ **Accept/Reject Requests** - Approve or decline pending appointments
+- ✅ **Mark as Completed** - Complete confirmed appointments
+- ✅ **Patient Details** - Contact info, blood group, gender, age
+- ✅ **Appointment Actions** - Quick action buttons on cards
+- ✅ **Detailed View** - Full appointment information modal
+
+#### Slot Management
+- ✅ **Create Time Slots** - Set availability with date and time
+- ✅ **Bulk Slot Creation** - Create multiple slots at once
+- ✅ **Visual Calendar** - See all slots organized by date
+- ✅ **Slot Status** - Available (green) or Booked (gray)
+- ✅ **Edit Slots** - Modify time slots (if not booked)
+- ✅ **Delete Slots** - Remove availability (if not booked)
+- ✅ **30-minute Intervals** - Standard slot duration
+- ✅ **Duplicate Prevention** - Cannot create overlapping slots
+
+#### Patient Management
+- ✅ **View All Patients** - List of all patients seen
+- ✅ **Search Patients** - Search by name, email, or phone
+- ✅ **Patient Details** - Complete patient information
+- ✅ **Appointment History** - All appointments with each patient
+- ✅ **Medical Records** - All records for each patient
+- ✅ **Contact Information** - Phone, email, address
+- ✅ **Visit Count** - Number of appointments per patient
+- ✅ **Last Visit Date** - Most recent appointment
+
+#### Medical Records
+- ✅ **Create Records** - Add new patient records after appointments
+- ✅ **Symptoms Documentation** - Record patient complaints
+- ✅ **Diagnosis Entry** - Document medical findings
+- ✅ **Prescription Management** - Add multiple medicines with dosage
+- ✅ **Lab Tests** - Record test names and results
+- ✅ **Vital Signs** - Document BP, temperature, heart rate, weight, height
+- ✅ **Doctor Notes** - Additional observations
+- ✅ **Follow-up Scheduling** - Set next appointment date
+- ✅ **Edit Records** - Modify existing records
+
+#### Clinic Information
+- ✅ **Clinic Address** - Set and update clinic location
+- ✅ **Google Maps Integration** - Add Google Maps link
+- ✅ **Visible to Patients** - Address shows in all patient views
+- ✅ **Professional Details** - Specialization, qualification, experience, fees
+
+---
+
+### 💼 **Receptionist/Admin Features**
+
+#### Dashboard
+- ✅ **Complete Overview** - Total users, appointments, records
+- ✅ **System Statistics** - Clinic-wide analytics
+- ✅ **Recent Activity** - Latest appointments
+
+#### User Management
+- ✅ **View All Users** - Complete user database
+- ✅ **Filter by Role** - Patients, doctors, receptionists
+- ✅ **Search Users** - Search by name or email
+- ✅ **User Details** - Complete user information
+- ✅ **Edit Users** - Modify user information
+- ✅ **Deactivate Users** - Disable user accounts (soft delete)
+
+#### Appointments Management
+- ✅ **View All Appointments** - Clinic-wide appointment view
+- ✅ **Advanced Filters** - Status, date, doctor, patient
+- ✅ **Manage Status** - Confirm or cancel appointments
+- ✅ **Complete Details** - Patient and doctor information
+- ✅ **Delete Appointments** - Remove appointments from system
+
+#### Records Management
+- ✅ **View All Records** - Complete medical records database
+- ✅ **Filter by Doctor** - See specific doctor's records
+- ✅ **Filter by Patient** - See specific patient's history
+- ✅ **Edit Records** - Modify existing records
+- ✅ **Delete Records** - Remove records from system
+
+---
+
+## 🏗️ Project Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                     CLIENT (Browser)                     │
+│  ┌───────────────────────────────────────────────────┐  │
+│  │           React Frontend (Port 3000)              │  │
+│  │  - Components (UI)                                │  │
+│  │  - Pages (Routes)                                 │  │
+│  │  - Context (State Management)                     │  │
+│  │  - Utils (Helpers, API Calls)                     │  │
+│  └────────────────┬──────────────────────────────────┘  │
+└────────────────────┼─────────────────────────────────────┘
+                     │ HTTP/HTTPS
+                     │ REST API Calls
+                     │ JWT Token in Headers
+                     ▼
+┌─────────────────────────────────────────────────────────┐
+│              Node.js Backend (Port 5000)                 │
+│  ┌───────────────────────────────────────────────────┐  │
+│  │              Express.js Server                    │  │
+│  │                                                   │  │
+│  │  ┌─────────────────────────────────────────┐     │  │
+│  │  │         Middleware Layer                │     │  │
+│  │  │  - CORS                                 │     │  │
+│  │  │  - JWT Authentication                   │     │  │
+│  │  │  - Authorization (RBAC)                 │     │  │
+│  │  │  - Body Parser                          │     │  │
+│  │  └─────────────────────────────────────────┘     │  │
+│  │                                                   │  │
+│  │  ┌─────────────────────────────────────────┐     │  │
+│  │  │         Routes Layer                    │     │  │
+│  │  │  /api/auth      - Authentication        │     │  │
+│  │  │  /api/users     - User Management       │     │  │
+│  │  │  /api/slots     - Slot Management       │     │  │
+│  │  │  /api/appointments - Appointments       │     │  │
+│  │  │  /api/records   - Medical Records       │     │  │
+│  │  └─────────────────────────────────────────┘     │  │
+│  │                                                   │  │
+│  │  ┌─────────────────────────────────────────┐     │  │
+│  │  │       Controllers Layer                 │     │  │
+│  │  │  - Business Logic                       │     │  │
+│  │  │  - Request Validation                   │     │  │
+│  │  │  - Response Formation                   │     │  │
+│  │  └─────────────────────────────────────────┘     │  │
+│  │                                                   │  │
+│  │  ┌─────────────────────────────────────────┐     │  │
+│  │  │         Models Layer                    │     │  │
+│  │  │  - User Schema                          │     │  │
+│  │  │  - Slot Schema                          │     │  │
+│  │  │  - Appointment Schema                   │     │  │
+│  │  │  - PatientRecord Schema                 │     │  │
+│  │  └─────────────────────────────────────────┘     │  │
+│  └────────────────┬──────────────────────────────────┘  │
+└────────────────────┼─────────────────────────────────────┘
+                     │ Mongoose ODM
+                     ▼
+┌─────────────────────────────────────────────────────────┐
+│           MongoDB Database (Port 27017)                  │
+│  ┌───────────────────────────────────────────────────┐  │
+│  │  Collections:                                     │  │
+│  │  - users         (User accounts & profiles)       │  │
+│  │  - slots         (Doctor availability)            │  │
+│  │  - appointments  (Booking data)                   │  │
+│  │  - patientrecords (Medical history)               │  │
+│  └───────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 🗄️ Database Schema
+
+### **1. Users Collection**
+
+```javascript
+{
+  _id: ObjectId,
+  name: String (required),
+  email: String (required, unique),
+  password: String (hashed, required),
+  role: String (enum: ['patient', 'doctor', 'receptionist']),
+  phone: String (required),
+  address: String,
+  
+  // Patient-specific fields
+  dateOfBirth: Date (required for patients),
+  gender: String (enum: ['male', 'female', 'other']),
+  bloodGroup: String (required for patients),
+  
+  // Doctor-specific fields
+  specialization: String (required for doctors),
+  qualification: String (required for doctors),
+  experience: Number (required for doctors),
+  consultationFee: Number (required for doctors),
+  clinicAddress: String (required for doctors),
+  clinicLocation: String (Google Maps link),
+  
+  isActive: Boolean (default: true),
+  createdAt: Date,
+  updatedAt: Date
+}
+```
+
+**Indexes:**
+- `email` (unique)
+- `role`
+
+---
+
+### **2. Slots Collection**
+
+```javascript
+{
+  _id: ObjectId,
+  doctorId: ObjectId (ref: 'User', required),
+  date: Date (required),
+  startTime: String (required, format: "HH:MM"),
+  endTime: String (required, format: "HH:MM"),
+  isBooked: Boolean (default: false),
+  isAvailable: Boolean (default: true),
+  createdAt: Date,
+  updatedAt: Date
+}
+```
+
+**Indexes:**
+- `doctorId, date, startTime` (compound)
+- `doctorId, date, startTime, endTime` (unique compound)
+
+---
+
+### **3. Appointments Collection**
+
+```javascript
+{
+  _id: ObjectId,
+  patientId: ObjectId (ref: 'User', required),
+  doctorId: ObjectId (ref: 'User', required),
+  slotId: ObjectId (ref: 'Slot', required),
+  date: Date (required),
+  startTime: String (required),
+  endTime: String (required),
+  status: String (enum: ['pending', 'confirmed', 'cancelled', 'completed']),
+  reason: String (required),
+  notes: String,
+  cancellationReason: String,
+  createdAt: Date,
+  updatedAt: Date
+}
+```
+
+**Indexes:**
+- `patientId, date` (compound, descending on date)
+- `doctorId, date` (compound, descending on date)
+- `status`
+
+---
+
+### **4. PatientRecords Collection**
+
+```javascript
+{
+  _id: ObjectId,
+  patientId: ObjectId (ref: 'User', required),
+  doctorId: ObjectId (ref: 'User', required),
+  appointmentId: ObjectId (ref: 'Appointment'),
+  visitDate: Date (required, default: now),
+  symptoms: String (required),
+  diagnosis: String (required),
+  prescription: [{
+    medicine: String (required),
+    dosage: String (required),
+    duration: String (required),
+    instructions: String
+  }],
+  labTests: [{
+    testName: String,
+    result: String,
+    date: Date
+  }],
+  vitalSigns: {
+    bloodPressure: String,
+    temperature: String,
+    heartRate: String,
+    weight: String,
+    height: String
+  },
+  notes: String,
+  followUpDate: Date,
+  createdAt: Date,
+  updatedAt: Date
+}
+```
+
+**Indexes:**
+- `patientId, visitDate` (compound, descending on visitDate)
+- `doctorId, visitDate` (compound, descending on visitDate)
+
+---
+
+## 🔌 API Endpoints
+
+### **Authentication Routes** (`/api/auth`)
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/register` | Public | Register new user |
+| POST | `/login` | Public | Login user |
+| GET | `/me` | Private | Get current user |
+
+---
+
+### **User Routes** (`/api/users`)
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| GET | `/` | Private (Receptionist) | Get all users |
+| GET | `/doctors` | Public | Get all doctors |
+| GET | `/:id` | Private | Get user by ID |
+| PUT | `/:id` | Private (Own/Admin) | Update user |
+| DELETE | `/:id` | Private (Receptionist) | Deactivate user |
+
+---
+
+### **Slot Routes** (`/api/slots`)
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/` | Private (Doctor) | Create single slot |
+| POST | `/bulk` | Private (Doctor) | Create multiple slots |
+| GET | `/` | Public | Get all slots |
+| GET | `/my-slots` | Private (Doctor) | Get doctor's own slots |
+| PUT | `/:id` | Private (Doctor/Admin) | Update slot |
+| DELETE | `/:id` | Private (Doctor/Admin) | Delete slot |
+
+---
+
+### **Appointment Routes** (`/api/appointments`)
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/` | Private (Patient) | Book appointment |
+| GET | `/` | Private (Receptionist) | Get all appointments |
+| GET | `/my-appointments` | Private (Patient) | Get patient's appointments |
+| GET | `/doctor-appointments` | Private (Doctor) | Get doctor's appointments |
+| GET | `/:id` | Private | Get single appointment |
+| PUT | `/:id` | Private (Doctor/Admin) | Update appointment |
+| PUT | `/:id/cancel` | Private | Cancel appointment |
+| DELETE | `/:id` | Private (Receptionist) | Delete appointment |
+
+---
+
+### **Medical Record Routes** (`/api/records`)
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/` | Private (Doctor) | Create medical record |
+| GET | `/` | Private (Receptionist) | Get all records |
+| GET | `/my-records` | Private (Patient) | Get patient's records |
+| GET | `/doctor-records` | Private (Doctor) | Get doctor's patient records |
+| GET | `/:id` | Private | Get single record |
+| PUT | `/:id` | Private (Doctor/Admin) | Update record |
+| DELETE | `/:id` | Private (Receptionist) | Delete record |
+
+---
+
+## 📁 Complete File Structure
+
+```
+clinic-management-system/
+│
+├── backend/
+│   ├── config/
+│   │   └── db.js                          # MongoDB connection
+│   │
+│   ├── controllers/
+│   │   ├── authController.js              # Login, Register, GetMe
+│   │   ├── userController.js              # User CRUD operations
+│   │   ├── slotController.js              # Slot management
+│   │   ├── appointmentController.js       # Appointment logic
+│   │   └── recordController.js            # Medical records
+│   │
+│   ├── middleware/
+│   │   └── auth.js                        # JWT auth & RBAC
+│   │
+│   ├── models/
+│   │   ├── User.js                        # User schema
+│   │   ├── Slot.js                        # Slot schema
+│   │   ├── Appointment.js                 # Appointment schema
+│   │   └── PatientRecord.js               # Medical record schema
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js                  # Auth endpoints
+│   │   ├── userRoutes.js                  # User endpoints
+│   │   ├── slotRoutes.js                  # Slot endpoints
+│   │   ├── appointmentRoutes.js           # Appointment endpoints
+│   │   └── recordRoutes.js                # Record endpoints
+│   │
+│   ├── .env                               # Environment variables
+│   ├── package.json                       # Dependencies
+│   └── server.js                          # Entry point
+│
+├── frontend/
+│   ├── public/
+│   │   └── index.html                     # HTML template
+│   │
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Navbar.jsx                 # Navigation bar (sticky, role-based)
+│   │   │   ├── ProtectedRoute.jsx         # Route protection
+│   │   │   └── Loading.jsx                # Loading spinner
+│   │   │
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx            # Auth state management
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Login.jsx                  # Login page
+│   │   │   ├── Register.jsx               # Registration page
+│   │   │   ├── Dashboard.jsx              # Role-based dashboard
+│   │   │   ├── Appointments.jsx           # Appointments (Patient/Doctor/Admin)
+│   │   │   ├── Profile.jsx                # User profile with edit
+│   │   │   │
+│   │   │   ├── patient/
+│   │   │   │   ├── Doctors.jsx            # Browse & book doctors
+│   │   │   │   ├── MedicalRecords.jsx     # View medical history
+│   │   │   │   └── TodayAppointments.jsx  # Today's schedule
+│   │   │   │
+│   │   │   └── doctor/
+│   │   │       ├── Slots.jsx              # Manage availability
+│   │   │       └── Patients.jsx           # Patient list & history
+│   │   │
+│   │   ├── utils/
+│   │   │   ├── api.js                     # API call functions
+│   │   │   └── helpers.js                 # Utility functions
+│   │   │
+│   │   ├── App.jsx                        # Main app component
+│   │   ├── main.jsx                       # Entry point
+│   │   └── index.css                      # Global styles
+│   │
+│   ├── index.html                         # Root HTML
+│   ├── package.json                       # Dependencies
+│   ├── vite.config.js                     # Vite configuration
+│   ├── tailwind.config.js                 # Tailwind configuration
+│   └── postcss.config.js                  # PostCSS configuration
+│
+├── .gitignore                             # Git ignore rules
+├── README.md                              # Project documentation
+├── QUICKSTART.md                          # Quick setup guide
+└── PROJECT_SUMMARY.md                     # Technical summary
+```
+
+---
+
+## 🎨 Frontend Components Breakdown
+
+### **Core Components**
+
+#### `Navbar.jsx` - Navigation System
+**Purpose:** Main navigation bar with role-based links and profile access
+
+**Features:**
+- Sticky positioning (always visible on scroll)
+- Role-based color coding (Blue/Green/Purple)
+- Active link highlighting
+- Profile access via avatar/name click
+- Mobile responsive hamburger menu
+- Logout functionality
+
+**State Management:**
+- `mobileMenuOpen` - Controls mobile menu visibility
+- Uses `useAuth()` for user data
+- Uses `useLocation()` for active route detection
+
+---
+
+#### `ProtectedRoute.jsx` - Route Guard
+**Purpose:** Restricts access to authenticated users and specific roles
+
+**Features:**
+- Checks authentication status
+- Validates user roles
+- Shows loading state during auth check
+- Redirects unauthenticated users to login
+- Redirects unauthorized roles to dashboard
+
+**Props:**
+- `children` - Component to protect
+- `allowedRoles` - Array of permitted roles
+
+---
+
+#### `Loading.jsx` - Loading State
+**Purpose:** Shows animated loading indicator
+
+**Features:**
+- Spinning animation
+- Customizable message
+- Centered layout
+- Medical theme colors
+
+**Props:**
+- `message` - Loading text (default: "Loading...")
+
+---
+
+### **Context**
+
+#### `AuthContext.jsx` - Authentication State
+**Purpose:** Global authentication state management
+
+**State:**
+- `user` - Current user object
+- `token` - JWT token
+- `loading` - Initial loading state
+
+**Functions:**
+- `login(email, password)` - Authenticate user
+- `register(userData)` - Register new user
+- `logout()` - Clear session
+- `loadUser()` - Fetch current user data
+
+**Provides:**
+- `isAuthenticated` - Boolean
+- `isDoctor` - Boolean
+- `isPatient` - Boolean
+- `isReceptionist` - Boolean
+
+---
+
+### **Pages**
+
+#### **Authentication Pages**
+
+##### `Login.jsx`
+- Email/password form
+- Form validation
+- Error handling
+- Demo credentials display
+- Gradient background
+
+##### `Register.jsx`
+- Role selection dropdown
+- Common fields (name, email, password, phone)
+- Patient-specific fields (DOB, gender, blood group)
+- Doctor-specific fields (specialization, qualification, experience, fee, clinic address)
+- Field validation
+- Password confirmation
+
+---
+
+#### **Dashboard Pages**
+
+##### `Dashboard.jsx` - Role-Based Overview
+**Common Features:**
+- Statistics cards with icons
+- Recent appointments list
+- Role-specific data display
+
+**Patient View:**
+- Total appointments
+- Upcoming appointments
+- Medical records count
+
+**Doctor View:**
+- Total appointments
+- Pending appointments
+- Today's appointments count
+
+**Admin View:**
+- Total users
+- Total appointments
+- Total records
+
+---
+
+#### **Patient Pages**
+
+##### `Doctors.jsx` - Browse & Book
+**Features:**
+- Doctor cards grid
+- Search by name
+- Filter by specialization
+- View doctor details (qualification, experience, fee, clinic address)
+- Booking modal with:
+  - Date picker
+  - Available slots
+  - Reason for visit
+  - Clinic location with Google Maps
+- Instant booking
+
+##### `TodayAppointments.jsx` - Daily Schedule
+**Features:**
+- Stats cards (Total, Pending, Confirmed, Completed)
+- Real-time time status (Soon, Upcoming, In Progress, Past)
+- Auto-refresh every 5 minutes
+- Detailed appointment cards with:
+  - Doctor information
+  - Clinic address with Google Maps
+  - Contact details
+  - Preparation checklist
+- Cancel button
+- Directions button
+- Important reminders section
+
+##### `MedicalRecords.jsx` - Medical History
+**Features:**
+- List of all records
+- Record details modal with:
+  - Visit date
+  - Symptoms & diagnosis
+  - Prescriptions (medicine, dosage, duration)
+  - Lab test results
+  - Vital signs
+  - Doctor notes
+  - Follow-up dates
+- Read-only view
+
+---
+
+#### **Doctor Pages**
+
+##### `Slots.jsx` - Availability Management
+**Features:**
+- Calendar view of slots
+- Create single/multiple slots
+- Bulk slot creation
+- Visual slot status (Available/Booked)
+- Edit slots (if not booked)
+- Delete slots (if not booked)
+- Time slot generator (9 AM - 5 PM, 30-min intervals)
+- Grouped by date
+
+##### `Patients.jsx` - Patient Management
+**Features:**
+- Patient cards with basic info
+- Search functionality
+- Last visit date
+- Visit count
+- Patient details modal with:
+  - Complete contact information
+  - Appointment history
+  - Medical records history
+  - Color-coded sections
+
+---
+
+#### **Common Pages**
+
+##### `Appointments.jsx` - Appointment Management
+**Features:**
+- Stats dashboard (Total, Pending, Confirmed, Completed, Cancelled)
+- Advanced filters:
+  - Search by name/reason
+  - Status filter
+  - Date range filter (Today, This Week, Upcoming, Past)
+  - Combined filters
+- Appointment cards with:
+  - Time and date
+  - Patient/Doctor info
+  - Contact details (for doctors)
+  - Status badge
+  - Quick action buttons
+- Details modal with:
+  - Complete information
+  - Clinic address (for patients)
+  - Google Maps link
+  - Action buttons
+- Role-specific actions:
+  - **Doctor:** Accept/Reject pending, Complete confirmed
+  - **Patient:** Cancel appointments
+  - **Admin:** Full control
+
+##### `Profile.jsx` - User Profile
+**Features:**
+- Gradient header with role-based colors
+- View/Edit mode toggle
+- Personal information section
+- Role-specific sections:
+  - **Patient:** Medical info (DOB, gender, blood group)
+  - **Doctor:** Professional info (specialization, qualification, experience, fee, clinic address, Google Maps)
+  - **Admin:** Basic info
+- Account status sidebar
+- Quick action buttons
+- Save/Cancel functionality
+- Real-time updates
+
+---
+
+## ⚙️ Key Functionalities
+
+### **1. Authentication Flow**
+
+```
+User Opens App
+    ↓
+Check localStorage for token
+    ↓
+    ├─ Token exists → Validate with backend
+    │   ↓
+    │   ├─ Valid → Load user data → Dashboard
+    │   └─ Invalid → Clear token → Login page
+    └─ No token → Login page
+```
+
+**Security Features:**
+- Password hashing with bcrypt (10 salt rounds)
+- JWT tokens with 7-day expiration
+- Token stored in localStorage
+- Automatic token validation on app load
+- Protected routes with middleware
+- Role-based access control
+
+---
+
+### **2. Appointment Booking Flow**
+
+```
+Patient Views Doctors
+    ↓
+Select Doctor
+    ↓
+Modal Opens → Show Clinic Address & Google Maps
+    ↓
+Select Date
+    ↓
+Load Available Slots (API call)
+    ↓
+Select Time Slot
+    ↓
+Enter Reason for Visit
+    ↓
+Submit Booking
+    ↓
+    ├─ Slot marked as booked
+    ├─ Appointment created with status "pending"
+    └─ Success notification
+```
+
+**Validation:**
+- Check slot availability
+- Prevent double-booking
+- Require reason for visit
+- Date cannot be in the past
+
+---
+
+### **3. Slot Management Flow**
+
+```
+Doctor Opens Slots Page
+    ↓
+Click "Create Slots"
+    ↓
+Select Date
+    ↓
+Select Multiple Time Slots (30-min intervals)
+    ↓
+Submit
+    ↓
+    ├─ Create slots in database
+    ├─ Check for duplicates
+    └─ Show success message
+```
+
+**Business Rules:**
+- Cannot create overlapping slots
+- Cannot delete booked slots
+- Slots organized by date
+- Default: 9 AM - 5 PM, 30-min intervals
+
+---
+
+### **4. Appointment Status Workflow**
+
+```
+Patient Books → Status: "pending"
+    ↓
+Doctor Reviews
+    ↓
+    ├─ Accept → Status: "confirmed"
+    │   ↓
+    │   After Consultation
+    │   ↓
+    │   Doctor Marks Complete → Status: "completed"
+    │
+    └─ Reject → Status: "cancelled"
+```
+
+**Status Meanings:**
+- **Pending:** Awaiting doctor approval
+- **Confirmed:** Doctor accepted, appointment scheduled
+- **Completed:** Consultation finished
+- **Cancelled:** Cancelled by doctor/patient/admin
+
+---
+
+### **5. Medical Record Creation**
+
+```
+Doctor Completes Appointment
+    ↓
+Click "Add Medical Record"
+    ↓
+Fill Form:
+    ├─ Symptoms
+    ├─ Diagnosis
+    ├─ Prescriptions (multiple)
+    ├─ Lab Tests
+    ├─ Vital Signs
+    ├─ Notes
+    └─ Follow-up Date
+    ↓
+Submit
+    ↓
+Record Saved → Patient can view
+```
+
+**Access Control:**
+- Only doctor can create/edit
+- Patient has read-only access
+- Admin can view/edit all records
+
+---
+
+### **6. Profile Update Flow**
+
+```
+User Opens Profile
+    ↓
+Click "Edit Profile"
+    ↓
+Modify Fields
+    ↓
+    ├─ Save → Update in database → Success
+    └─ Cancel → Discard changes
+```
+
+**Editable Fields:**
+- Name, phone, address (all roles)
+- Medical info (patients only)
+- Professional info, clinic address (doctors only)
+- Email is read-only (cannot be changed)
+
+---
+
+### **7. Role-Based Access Control (RBAC)**
+
+#### Authentication Middleware (`protect`)
+```javascript
+1. Extract JWT token from headers
+2. Verify token signature
+3. Check token expiration
+4. Load user from database
+5. Attach user to request
+6. Continue to next middleware/controller
+```
+
+#### Authorization Middleware (`authorize`)
+```javascript
+1. Check user role
+2. Compare with allowed roles
+3. Allow or deny access
+```
+
+**Example:**
+```javascript
+// Only doctors can create slots
+router.post('/slots', protect, authorize('doctor'), createSlot);
+
+// Only patients can book appointments
+router.post('/appointments', protect, authorize('patient'), bookAppointment);
+
+// Only admin can delete users
+router.delete('/users/:id', protect, authorize('receptionist'), deleteUser);
+```
+
+---
+
+## 🚀 Setup Instructions
+
+### **Prerequisites**
+- Node.js (v16+)
+- MongoDB (v4.4+)
+- npm or yarn
+
+### **Backend Setup**
+
+1. **Navigate to backend:**
+```bash
+cd backend
+```
+
+2. **Install dependencies:**
+```bash
+npm install
+```
+
+3. **Create .env file:**
+```bash
+PORT=5000
+MONGODB_URI=mongodb://localhost:27017/clinic-management
+JWT_SECRET=your_secret_key_here
+JWT_EXPIRE=7d
+NODE_ENV=development
+```
+
+4. **Start MongoDB:**
+```bash
+# macOS
+brew services start mongodb-community
+
+# Linux
+sudo systemctl start mongodb
+
+# Windows
+# Start MongoDB service from Services
+```
+
+5. **Start backend:**
+```bash
+npm run dev
+```
+
+Backend runs on: `http://localhost:5000`
+
+---
+
+### **Frontend Setup**
+
+1. **Navigate to frontend:**
+```bash
+cd frontend
+```
+
+2. **Install dependencies:**
+```bash
+npm install
+```
+
+3. **Start frontend:**
+```bash
+npm run dev
+```
+
+Frontend runs on: `http://localhost:3000`
+
+---
+
+### **Database Seeding (Optional)**
+
+Use MongoDB Compass to insert sample data from the provided JSON files.
+
+---
+
+## 🔐 Security Features
+
+1. **Password Security**
+   - Bcrypt hashing with 10 salt rounds
+   - Passwords never stored in plain text
+   - Automatic hashing on registration
+
+2. **JWT Authentication**
+   - Stateless authentication
+   - 7-day token expiration
+   - Secure token generation
+   - Token validation on every request
+
+3. **Authorization**
+   - Role-based access control (RBAC)
+   - Middleware protection on routes
+   - User ownership verification
+
+4. **Data Validation**
+   - Input sanitization
+   - Email format validation
+   - Required field validation
+   - Password strength requirements
+
+5. **API Security**
+   - CORS enabled
+   - Express security best practices
+   - Error handling middleware
+   - 404 handler
+
+---
+
+## 📊 Data Flow Examples
+
+### Example 1: Patient Books Appointment
+
+```
+Frontend (Patient clicks "Book Appointment")
+    ↓
+POST /api/appointments
+    ↓
+Backend Middleware:
+    ├─ protect: Verify JWT token
+    ├─ authorize: Check role = 'patient'
+    └─ Continue to controller
+    ↓
+Controller (appointmentController.js):
+    ├─ Validate request data
+    ├─ Check slot availability
+    ├─ Create appointment (status: pending)
+    ├─ Mark slot as booked
+    └─ Return appointment data
+    ↓
+Database:
+    ├─ Insert appointment document
+    └─ Update slot document
+    ↓
+Response to Frontend:
+    ├─ Success: 201 with appointment data
+    └─ Error: 400/500 with error message
+    ↓
+Frontend:
+    ├─ Show success toast
+    ├─ Update UI
+    └─ Redirect to appointments page
+```
+
+---
+
+### Example 2: Doctor Creates Slots
+
+```
+Frontend (Doctor selects date & times)
+    ↓
+POST /api/slots/bulk
+    ↓
+Backend Middleware:
+    ├─ protect: Verify JWT token
+    ├─ authorize: Check role = 'doctor'
+    └─ Continue to controller
+    ↓
+Controller (slotController.js):
+    ├─ Validate slots array
+    ├─ Add doctorId to each slot
+    ├─ Insert slots (skip duplicates)
+    └─ Return created slots
+    ↓
+Database:
+    └─ Insert slot documents (with unique index check)
+    ↓
+Response to Frontend:
+    ├─ Success: 201 with slots array
+    └─ Partial success: Some duplicates skipped
+    ↓
+Frontend:
+    ├─ Show success toast
+    ├─ Reload slots
+    └─ Update calendar view
+```
+
+---
+
+## 🎯 Key Technical Decisions
+
+### **Why MongoDB?**
+- Flexible schema for different user types
+- Easy to add new fields
+- Good for rapid prototyping
+- Native JSON support
+- Horizontal scalability
+
+### **Why JWT?**
+- Stateless authentication
+- No server-side session storage
+- Scalable (no session DB needed)
+- Mobile-friendly
+- Industry standard
+
+### **Why React?**
+- Component reusability
+- Virtual DOM for performance
+- Large ecosystem
+- Easy state management
+- Great developer experience
+
+### **Why TailwindCSS?**
+- Utility-first approach
+- Fast development
+- Consistent design system
+- No CSS conflicts
+- Responsive design built-in
+
+### **Why Context API over Redux?**
+- Simpler for this project size
+- Less boilerplate
+- Built into React
+- Sufficient for auth state
+- Easy to understand
+
+---
+
+## 📝 Important Notes
+
+### **For AI Assistants:**
+
+When recreating this project, ensure:
+
+1. **Backend must start before frontend** (database connection needed)
+2. **MongoDB must be running** before starting backend
+3. **JWT_SECRET must be strong** in production
+4. **CORS must be configured** for frontend URL
+5. **All middleware must be in correct order** (CORS → Auth → Routes)
+6. **Password fields must have `.select(false)`** in User model
+7. **Indexes must be created** for performance
+8. **Populate must include all required fields** in queries
+9. **Role validation must happen** on both frontend and backend
+10. **Error handling must be consistent** across all endpoints
+
+### **Common Issues:**
+
+1. **MongoDB Connection Error:** Check if MongoDB is running
+2. **CORS Error:** Verify CORS configuration in backend
+3. **401 Unauthorized:** Check JWT token in localStorage
+4. **Slot Double-booking:** Ensure unique index on slots
+5. **Missing Fields:** Verify populate() includes all fields
+6. **CSS Not Loading:** Check PostCSS and Tailwind config
+7. **Routes Not Working:** Verify React Router setup
+8. **API Not Responding:** Check backend port and network
+
+---
+
+## 🎓 College Project Presentation Tips
+
+### **Key Points to Highlight:**
+
+1. **Full-Stack Implementation**
+   - Complete MERN stack
+   - RESTful API design
+   - JWT authentication
+
+2. **Security Features**
+   - Password hashing
+   - Role-based access control
+   - Token-based authentication
+
+3. **User Experience**
+   - Responsive design
+   - Real-time updates
+   - Intuitive navigation
+   - Role-based dashboards
+
+4. **Business Logic**
+   - Appointment workflow
+   - Slot management
+   - Medical record system
+   - Google Maps integration
+
+5. **Code Quality**
+   - MVC architecture
+   - Reusable components
+   - Error handling
+   - Input validation
+
+### **Demo Flow:**
+
+1. Show registration for different roles
+2. Login as patient → Browse doctors → Book appointment
+3. Login as doctor → View pending → Accept → Add record
+4. Login as admin → Manage users → View statistics
+5. Show profile management
+6. Demonstrate filters and search
+7. Show Google Maps integration
+
+---
+
+## 📄 License
+
+This project is created for educational purposes as an MCA college project.
+
+---
+
+## 👨‍💻 Author
+
+MCA Student - Clinic Management System Project
+
+---
+
+**Last Updated:** December 2024  
+**Version:** 1.0.0  
+**Status:** Complete & Production Ready
+```
+
+---
+
+Now save this as `PROJECT_DOCUMENTATION.md` in your project root folder. This document contains EVERYTHING about your project and can be used to:
+
+1. ✅ Recreate the entire project from scratch
+2. ✅ Explain the project to others
+3. ✅ Submit as project documentation
+4. ✅ Use for your presentation
+5. ✅ Help AI assistants understand your project completely
+
+**This is your complete project blueprint!** 📘✨
